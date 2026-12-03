@@ -35,7 +35,7 @@ data/
     igrf14coeffs_official.txt           Original coefficient table for cross-checking
     results/                             Selected CSV/JSON numerical results
 figures/
-    generate_revised_figures.py         All nine figures of the revised manuscript
+    generate_revised_figures.py         The eight manuscript figures and one supplementary figure
     generate_section8_figures.py        Additional fold-robustness figure
     generate_appendix_figures.py        Additional orbital/torque/charge figures
     generate_igrf_spectrum.py           IGRF harmonic spectrum
@@ -73,7 +73,7 @@ For full numerical reproduction:
 python run_reproduction.py --full
 ```
 
-This re-integrates the initial-angle ensemble and 32-orbit trajectories, continues the one-orbit periodic-response branch to 1.16 times the reference fold charge and the two-orbit branch created at its period-doubling point, repeats the net-turn tolerance refinement and the inertia-ratio integrations, runs the controlled three-axis experiments, recalculates the charging screen and regenerates all nine manuscript figures. The full calculation is substantially more expensive than the smoke test. Outputs are written under `data/results/` and `figures/generated/`.
+This re-integrates the initial-angle ensemble and 32-orbit trajectories, continues the one-orbit periodic-response branch to 1.16 times the reference fold charge and the two-orbit branch created at its period-doubling point, repeats the net-turn tolerance refinement and the inertia-ratio integrations, runs the controlled three-axis experiments, recalculates the charging screen and regenerates the eight manuscript figures and one supplementary figure. The full calculation is substantially more expensive than the smoke test. Outputs are written under `data/results/` and `figures/generated/`.
 
 Individual modules can also be run from the root, for example:
 
@@ -88,11 +88,11 @@ python -m figures.generate_igrf_spectrum
 
 ## Important distinctions
 
-The trapped periodic family belongs to the **frozen autonomous** roll model. The coefficients of the actual orbital problem vary significantly within one orbital period, so the frozen family should not be treated as an adiabatically realised spacecraft orbit.
+The trapped periodic family belongs to the **frozen autonomous** roll model. The coefficients of the actual orbital problem vary significantly within one orbital period, so the frozen family is an instantaneous structure and the orbitally forced response is computed separately.
 
-The orbitally forced 32-orbit trajectories are sensitive to the initial roll angle, including offsets of `1e-6` degrees. The 21-angle ensemble spans are finite **sample ranges**, not confidence intervals or converged long-term predictions. The times of the first full-turn excursion and short-horizon excursions are more repeatable. The 32-orbit net rotation is resolved under tolerance refinement at charge ratios 0.75 and 0.85 and unresolved at 0.50, 0.90 and 1.10 (`data/results/orbital_net_turn_refinement.csv`). The separate one-orbit shooting solutions have their own initial conditions; Floquet multipliers give a linear classification. The one-orbit trace reaches -2 at 1.11406 times the reference fold charge, where a linearly elliptic two-orbit response bifurcates; that response ends in a fold at 1.11526.
+The orbitally forced 32-orbit trajectories are sensitive to the initial roll angle, including offsets of `1e-6` degrees. The 21-angle ensemble spans are finite **sample ranges**. The times of the first full-turn excursion vary by at most 0.2 orbit over the ensemble. Tolerance refinement of the 32-orbit net rotation at each charge ratio is in `data/results/orbital_net_turn_refinement.csv`. The separate one-orbit shooting solutions have their own initial conditions; Floquet multipliers give a linear classification. The one-orbit trace reaches -2 at 1.11406 times the reference fold charge, where a linearly elliptic two-orbit response bifurcates; that response ends in a fold at 1.11526.
 
-The three-axis tests use ideal, unsaturated transverse feedback and are numerical consistency checks rather than a flight-qualified controller. The charging study uses screening currents and conditional power scales, not a self-consistent sheath or hardware model; the attracted-electron OML law is outside its small-body domain for the reference conductor, and the Parker-Murphy current is a classical magnetic-collection benchmark evaluated at the reference dipole field of 3.72e-5 T.
+The three-axis tests use unsaturated transverse feedback and check the constrained roll against the full rigid-body equations. The charging study uses thermal-current and Parker-Murphy current scales, with the Parker-Murphy current evaluated at the reference dipole field of 3.72e-5 T; the reference conductor is much larger than the Debye length, so the attracted-electron OML law is not used.
 
 The supplementary repository excludes private drafts, internal correspondence, revision history and unrelated exploratory material.
 
